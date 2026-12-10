@@ -1,0 +1,1336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whiskers & Wonders 🐱</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #ee91b5;
+  --darkpink: #c85e8c;
+  --lightpink: #ffe3ef;
+  --cream: #fff9f1;
+  --purple: #c8a9e9;
+  --text: #78536b;
+  --green: #9ccba9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #fff0f6, #fff8eb);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  font-weight: 900;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* START SCREEN */
+
+#startScreen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.start-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 35px 25px;
+  border-radius: 32px;
+  background: white;
+  box-shadow: 0 12px 40px #d68eae33;
+  border: 3px solid white;
+}
+
+.logo {
+  font-size: 80px;
+  animation: float 2s infinite ease-in-out;
+}
+
+h1 {
+  color: var(--darkpink);
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.subtitle {
+  color: #a68194;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  background: var(--pink);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  box-shadow: 0 5px #d36c98;
+  margin: 8px;
+}
+
+.secondary-btn {
+  background: #f0e2fb;
+  color: #8768a4;
+  padding: 12px 20px;
+  border-radius: 20px;
+  margin: 5px;
+}
+
+/* GAME HEADER */
+
+#gameScreen {
+  display: none;
+  max-width: 1150px;
+  margin: auto;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--darkpink);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  background: white;
+  border-radius: 15px;
+  padding: 9px 13px;
+  box-shadow: 0 3px 10px #d68eae22;
+  font-weight: 900;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  background: white;
+  border-radius: 23px;
+  padding: 20px;
+  box-shadow: 0 5px 18px #d68eae20;
+  margin-bottom: 15px;
+}
+
+.panel h2 {
+  color: var(--darkpink);
+  margin-top: 0;
+  font-size: 21px;
+}
+
+.shop-scene {
+  background: linear-gradient(145deg, #ffe6f0, #fff3d9);
+  border: 3px solid #f7cadc;
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.shop-cats {
+  font-size: 55px;
+  margin: 12px 0;
+  letter-spacing: 8px;
+}
+
+.shop-counter {
+  background: #f5c5d8;
+  padding: 12px;
+  border-radius: 16px;
+  font-size: 25px;
+}
+
+.order-card {
+  background: #fff8fc;
+  border: 2px dashed #edabc6;
+  border-radius: 20px;
+  padding: 17px;
+  text-align: center;
+}
+
+.order-name {
+  color: #b65d88;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.clue {
+  background: #f8edff;
+  padding: 12px;
+  border-radius: 13px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.ingredient {
+  background: #fff0f6;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  padding: 12px 4px;
+  color: var(--text);
+  min-height: 85px;
+}
+
+.ingredient .emoji {
+  display: block;
+  font-size: 28px;
+}
+
+.ingredient.selected {
+  border-color: var(--pink);
+  background: #ffe0ed;
+  box-shadow: 0 0 0 3px #f9d3e3;
+}
+
+.ingredient small {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mix-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #ed8eb5, #d4a3e9);
+  color: white;
+  border-radius: 18px;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.message {
+  min-height: 30px;
+  text-align: center;
+  color: var(--darkpink);
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.selected-text {
+  text-align: center;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+/* RIGHT SIDE */
+
+.cat-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cat-card {
+  background: #fff3f8;
+  border-radius: 17px;
+  padding: 12px;
+  text-align: center;
+}
+
+.cat-face {
+  font-size: 38px;
+}
+
+.cat-card button {
+  background: #e8c9f4;
+  color: #76528b;
+  border-radius: 14px;
+  padding: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cat-card.owned {
+  border: 2px solid #edb4ce;
+}
+
+.progress-track {
+  height: 12px;
+  background: #f6e7f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ee91b5, #c4a0e7);
+  border-radius: 20px;
+}
+
+.mission {
+  background: #fff7fb;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 9px 0;
+}
+
+.mission button {
+  background: #9bcaa9;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 12px;
+}
+
+.mission button:disabled {
+  background: #bdb5bc;
+}
+
+.daily {
+  background: linear-gradient(120deg, #fff0d8, #ffe4f0);
+  border-radius: 17px;
+  padding: 15px;
+  text-align: center;
+}
+
+.recipe-book {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.recipe-tag {
+  background: #f3e9fb;
+  color: #8867a0;
+  border-radius: 15px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #a98698;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(.3) translateY(0); opacity: 1; }
+  100% { transform: scale(1.5) translateY(-70px); opacity: 0; }
+}
+
+.particle {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 25px;
+  animation: pop 1s forwards;
+}
+
+@media(max-width: 750px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .ingredient-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stats {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
+@media(max-width: 380px) {
+  .ingredient-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<section id="startScreen">
+  <div class="start-card">
+    <div class="logo">🐱🧪✨</div>
+    <h1>Whiskers & Wonders</h1>
+    <p class="subtitle">
+      Welcome to the magical potion shop!
+      Help adorable customers, discover secret recipes
+      and become the greatest cat potion master. 💗
+    </p>
+
+    <p>🌸 Mix magical ingredients</p>
+    <p>🪙 Collect coins and rewards</p>
+    <p>🐈 Unlock magical cats</p>
+    <p>🏆 Complete missions and achievements</p>
+
+    <button class="primary-btn" onclick="enterShop()">
+      Enter the Magical Shop ✨
+    </button>
+
+    <p id="savedMessage" class="subtitle">
+      Your progress saves automatically.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN GAME -->
+
+<section id="gameScreen">
+
+  <div class="topbar">
+    <div class="brand">🐱 Whiskers & Wonders</div>
+
+    <div class="stats">
+      <div class="stat">⭐ <span id="score">0</span></div>
+      <div class="stat">🪙 <span id="coins">0</span></div>
+      <div class="stat">🌷 Level <span id="level">1</span></div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT SIDE -->
+
+    <div>
+
+      <div class="shop-scene">
+        <h2>🌸 The Magical Potion Shop 🌸</h2>
+        <div class="shop-cats" id="shopCats">🐱 🐈</div>
+        <div class="shop-counter">🧪 🧴 🌷 ✨ 🧪</div>
+        <p>Mix a little magic into every bottle!</p>
+      </div>
+
+      <div class="panel">
+        <h2>💌 Customer's Potion Request</h2>
+
+        <div class="order-card">
+          <div id="customerName">🐰 A little visitor</div>
+          <div class="order-name" id="orderName">
+            Moon Dream Potion
+          </div>
+          <div class="clue" id="orderClue">
+            Find the ingredients...
+          </div>
+          <p>Choose exactly TWO ingredients.</p>
+        </div>
+
+        <div class="ingredient-grid" id="ingredientGrid"></div>
+
+        <div class="selected-text" id="selectedText">
+          Selected: 0 / 2
+        </div>
+
+        <button class="mix-btn" onclick="brewPotion()">
+          🧪 Brew Potion!
+        </button>
+
+        <div class="message" id="message">
+          Good luck, little potion master! 💕
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>📖 Your Recipe Book</h2>
+        <p>Recipes you have successfully discovered:</p>
+        <div class="recipe-book" id="recipeBook"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div>
+
+      <div class="panel">
+        <h2>🐾 Your Magical Cats</h2>
+        <p>Spend coins to welcome new friends!</p>
+        <div class="cat-list" id="catList"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🎯 Shop Missions</h2>
+        <div id="missions"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🏆 Achievements</h2>
+        <div id="achievements"></div>
+      </div>
+
+      <div class="panel daily">
+        <h2>🌟 Daily Magic Challenge</h2>
+        <p id="dailyText">A special potion awaits!</p>
+        <button class="primary-btn" onclick="startDaily()">
+          Accept Daily Challenge
+        </button>
+        <p id="dailyStatus"></p>
+      </div>
+
+      <div class="panel">
+        <h2>⚙️ Game Settings</h2>
+        <button class="secondary-btn" onclick="toggleSound()" id="soundBtn">
+          🔊 Sound ON
+        </button>
+        <button class="secondary-btn" onclick="goHome()">
+          🏠 Home
+        </button>
+        <p class="subtitle">Your progress is saved automatically on this device.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with love, magic and cat paws 🐾💗
+  </div>
+
+</section>
+
+<script>
+
+/* ----------------------------------
+   1. GAME DATA
+---------------------------------- */
+
+const ingredients = [
+  {id:"moonflower", name:"Moonflower", emoji:"🌙"},
+  {id:"lavender", name:"Lavender", emoji:"💜"},
+  {id:"sunberry", name:"Sunberry", emoji:"🍓"},
+  {id:"honey", name:"Honey", emoji:"🍯"},
+  {id:"bubbleleaf", name:"Bubbleleaf", emoji:"🫧"},
+  {id:"pearl", name:"Magic Pearl", emoji:"🦪"},
+  {id:"rose", name:"Rose Petal", emoji:"🌹"},
+  {id:"moss", name:"Forest Moss", emoji:"🌿"}
+];
+
+const recipes = [
+  {
+    id:"moon",
+    name:"Moon Dream Potion",
+    emoji:"🌙",
+    ingredients:["moonflower","lavender"],
+    clue:"A glowing flower from the night sky and a calming purple herb.",
+    level:1
+  },
+  {
+    id:"sun",
+    name:"Sunshine Potion",
+    emoji:"☀️",
+    ingredients:["sunberry","honey"],
+    clue:"A sweet golden treat and a bright red berry.",
+    level:1
+  },
+  {
+    id:"love",
+    name:"Love Potion",
+    emoji:"💗",
+    ingredients:["rose","honey"],
+    clue:"A romantic flower and something sweet from the bees.",
+    level:1
+  },
+  {
+    id:"ocean",
+    name:"Ocean Bubble Potion",
+    emoji:"🌊",
+    ingredients:["bubbleleaf","pearl"],
+    clue:"A bubbly magical leaf and a treasure from the sea.",
+    level:2
+  },
+  {
+    id:"forest",
+    name:"Forest Spirit Potion",
+    emoji:"🌳",
+    ingredients:["moss","moonflower"],
+    clue:"Something green from the forest and a flower from the moon.",
+    level:2
+  },
+  {
+    id:"rainbow",
+    name:"Rainbow Potion",
+    emoji:"🌈",
+    ingredients:["sunberry","pearl"],
+    clue:"A shiny sea treasure and a juicy red berry.",
+    level:3
+  },
+  {
+    id:"star",
+    name:"Starlight Potion",
+    emoji:"⭐",
+    ingredients:["moonflower","pearl"],
+    clue:"A moonlit flower and a sparkling ocean treasure.",
+    level:3
+  },
+  {
+    id:"calm",
+    name:"Calm Breeze Potion",
+    emoji:"🍃",
+    ingredients:["lavender","bubbleleaf"],
+    clue:"A peaceful purple herb and a magical bubbly leaf.",
+    level:4
+  }
+];
+
+const cats = [
+  {name:"Mochi", emoji:"🐱", cost:0},
+  {name:"Luna", emoji:"🐈‍⬛", cost:50},
+  {name:"Peaches", emoji:"😻", cost:90},
+  {name:"Cocoa", emoji:"🐻", cost:130},
+  {name:"Stardust", emoji:"🦄", cost:180},
+  {name:"Bubbles", emoji:"🐈", cost:230}
+];
+
+const customerNames = [
+  "🐰 A little bunny",
+  "🐻 A sleepy bear",
+  "🦊 A curious fox",
+  "🐼 A panda friend",
+  "🐸 A tiny frog",
+  "🐱 A kitty visitor"
+];
+
+
+/* ----------------------------------
+   2. SAVE AND LOAD PROGRESS
+---------------------------------- */
+
+const SAVE_KEY = "whiskers_wonders_save_v1";
+
+function defaultState() {
+  return {
+    score:0,
+    coins:30,
+    level:1,
+    levelOrders:0,
+    totalServed:0,
+    totalCoinsEarned:0,
+    discovered:[],
+    ownedCats:["Mochi"],
+    claimedMissions:[],
+    achievements:[],
+    dailyDone:""
+  };
+}
+
+function loadGame() {
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+
+    if (saved) {
+      return {...defaultState(), ...JSON.parse(saved)};
+    }
+  } catch (error) {
+    console.log("Save data could not be loaded.");
+  }
+
+  return defaultState();
+}
+
+let state = loadGame();
+
+function saveGame() {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+}
+
+
+/* ----------------------------------
+   3. GAME VARIABLES
+---------------------------------- */
+
+let selected = [];
+let currentOrder = null;
+let gameMode = "normal";
+let soundOn = true;
+
+let currentCustomer = "";
+
+const $ = id => document.getElementById(id);
+
+
+/* ----------------------------------
+   4. START THE GAME
+---------------------------------- */
+
+function enterShop() {
+  $("startScreen").classList.add("hidden");
+  $("gameScreen").style.display = "block";
+
+  if (!currentOrder) {
+    newOrder();
+  }
+
+  render();
+  playSound(550);
+}
+
+function goHome() {
+  saveGame();
+  $("gameScreen").style.display = "none";
+  $("startScreen").classList.remove("hidden");
+  $("savedMessage").textContent = "Your adventure is saved! 💗";
+}
+
+
+/* ----------------------------------
+   5. SOUND EFFECTS
+---------------------------------- */
+
+function playSound(frequency = 500) {
+  if (!soundOn) return;
+
+  try {
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.12, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audio.currentTime + 0.22
+    );
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.22);
+    oscillator.onended = () => audio.close();
+
+  } catch(error) {
+    console.log("Sound is unavailable.");
+  }
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+
+  $("soundBtn").textContent =
+    soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+  if (soundOn) playSound(700);
+}
+
+
+/* ----------------------------------
+   6. CREATE A CUSTOMER ORDER
+---------------------------------- */
+
+function availableRecipes() {
+  return recipes.filter(recipe => recipe.level <= state.level);
+}
+
+function newOrder() {
+  gameMode = "normal";
+  selected = [];
+
+  const available = availableRecipes();
+
+  currentOrder = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
+  currentCustomer = customerNames[
+    Math.floor(Math.random() * customerNames.length)
+  ];
+
+  $("message").textContent = "Choose the two correct ingredients! 💕";
+
+  renderOrder();
+  renderIngredients();
+  renderSelection();
+}
+
+
+/* ----------------------------------
+   7. DISPLAY ORDER
+---------------------------------- */
+
+function renderOrder() {
+  if (!currentOrder) {
+    $("customerName").textContent = "No customer right now";
+    $("orderName").textContent = "Take a break! 🌸";
+    $("orderClue").textContent = "Try the daily challenge!";
+    return;
+  }
+
+  $("customerName").textContent = currentCustomer;
+
+  $("orderName").textContent =
+    currentOrder.emoji + " " + currentOrder.name;
+
+  $("orderClue").textContent = currentOrder.clue;
+
+  if (gameMode === "daily") {
+    $("customerName").textContent = "🌟 DAILY MAGIC CUSTOMER";
+  }
+}
+
+
+/* ----------------------------------
+   8. DISPLAY INGREDIENT BUTTONS
+---------------------------------- */
+
+function renderIngredients() {
+  $("ingredientGrid").innerHTML = ingredients.map(item => {
+    const isSelected = selected.includes(item.id);
+
+    return `
+      <button
+        class="ingredient ${isSelected ? "selected" : ""}"
+        onclick="chooseIngredient('${item.id}')"
+        ${selected.length >= 2 && !isSelected ? "disabled" : ""}
+      >
+        <span class="emoji">${item.emoji}</span>
+        <small>${item.name}</small>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderSelection() {
+  $("selectedText").textContent =
+    "Selected: " + selected.length + " / 2";
+}
+
+
+/* ----------------------------------
+   9. SELECT INGREDIENTS
+---------------------------------- */
+
+function chooseIngredient(id) {
+  if (!currentOrder) return;
+
+  if (selected.includes(id)) {
+    selected = selected.filter(item => item !== id);
+  } else if (selected.length < 2) {
+    selected.push(id);
+    playSound(420);
+  }
+
+  renderIngredients();
+  renderSelection();
+}
+
+
+/* ----------------------------------
+   10. BREW POTION
+---------------------------------- */
+
+function brewPotion() {
+  if (!currentOrder) {
+    $("message").textContent = "Choose a customer first! 🌸";
+    return;
+  }
+
+  if (selected.length !== 2) {
+    $("message").textContent = "Please select exactly two ingredients! 💗";
+    playSound(180);
+    return;
+  }
+
+  const correct = [...currentOrder.ingredients].sort().join(",");
+  const answer = [...selected].sort().join(",");
+
+  if (correct === answer) {
+    successfulBrew();
+  } else {
+    $("message").textContent =
+      "Oops! That mixture didn't work. Try again! 🥺";
+
+    selected = [];
+    renderIngredients();
+    renderSelection();
+    playSound(180);
+  }
+}
+
+
+/* ----------------------------------
+   11. SUCCESSFUL POTION
+---------------------------------- */
+
+function successfulBrew() {
+  const completedRecipe = currentOrder;
+
+  state.score += 20;
+  state.totalServed++;
+
+  state.discovered = [
+    ...new Set([...state.discovered, completedRecipe.id])
+  ];
+
+  if (gameMode === "daily") {
+    const today = getToday();
+
+    state.coins += 35;
+    state.totalCoinsEarned += 35;
+    state.dailyDone = today;
+
+    $("message").textContent =
+      "DAILY CHALLENGE COMPLETE! +35 BONUS COINS! 🌟";
+
+    currentOrder = null;
+    selected = [];
+
+    playSound(950);
+    particles("🌟");
+
+  } else {
+    state.coins += 15;
+    state.totalCoinsEarned += 15;
+    state.levelOrders++;
+
+    $("message").textContent =
+      "MAGIC SUCCESS! +20 points and +15 coins! 💖";
+
+    playSound(800);
+    particles("💗");
+
+    if (state.levelOrders >= 3) {
+      levelComplete();
+      return;
+    }
+
+    newOrder();
+  }
+
+  saveGame();
+  checkAchievements();
+  render();
+}
+
+
+/* ----------------------------------
+   12. LEVEL SYSTEM
+---------------------------------- */
+
+function levelComplete() {
+  const bonus = state.level * 20;
+
+  state.coins += bonus;
+  state.totalCoinsEarned += bonus;
+
+  state.level++;
+  state.levelOrders = 0;
+
+  $("message").textContent =
+    "LEVEL COMPLETE! You earned " + bonus + " bonus coins! 🎉";
+
+  playSound(1000);
+  particles("⭐");
+
+  saveGame();
+  checkAchievements();
+
+  currentOrder = null;
+  render();
+
+  setTimeout(() => {
+    if ($("gameScreen").style.display !== "none") {
+      newOrder();
+      render();
+    }
+  }, 1200);
+}
+
+
+/* ----------------------------------
+   13. DAILY CHALLENGE
+---------------------------------- */
+
+function getToday() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function getDailyRecipe() {
+  const dayNumber = Math.floor(Date.now() / 86400000);
+  return recipes[dayNumber % recipes.length];
+}
+
+function startDaily() {
+  if (state.dailyDone === getToday()) {
+    $("dailyStatus").textContent =
+      "You have already completed today's challenge! 💗";
+    return;
+  }
+
+  currentOrder = getDailyRecipe();
+  gameMode = "daily";
+  selected = [];
+
+  currentCustomer = "🌟 Magical daily visitor";
+
+  $("message").textContent =
+    "Complete the daily potion for 35 bonus coins!";
+
+  renderOrder();
+  renderIngredients();
+  renderSelection();
+
+  playSound(600);
+}
+
+function renderDaily() {
+  const done = state.dailyDone === getToday();
+  const recipe = getDailyRecipe();
+
+  $("dailyText").textContent =
+    "Today's mystery: " + recipe.name + " " + recipe.emoji;
+
+  $("dailyStatus").textContent = done
+    ? "✅ Challenge completed! Come back tomorrow."
+    : "Reward: 35 bonus coins 🪙";
+}
+
+
+/* ----------------------------------
+   14. CAT COLLECTION
+---------------------------------- */
+
+function unlockCat(index) {
+  const cat = cats[index];
+
+  if (state.ownedCats.includes(cat.name)) return;
+
+  if (state.coins < cat.cost) {
+    $("message").textContent =
+      "You need more coins to unlock " + cat.name + "! 🪙";
+    return;
+  }
+
+  state.coins -= cat.cost;
+  state.ownedCats.push(cat.name);
+
+  $("message").textContent =
+    "Welcome to the shop, " + cat.name + "! 😻";
+
+  playSound(850);
+  particles("🐾");
+
+  saveGame();
+  checkAchievements();
+  render();
+}
+
+function renderCats() {
+  $("catList").innerHTML = cats.map((cat, index) => {
+    const owned = state.ownedCats.includes(cat.name);
+
+    return `
+      <div class="cat-card ${owned ? "owned" : ""}">
+        <div class="cat-face">${cat.emoji}</div>
+        <strong>${cat.name}</strong>
+        <p>${owned ? "Your friend 💗" : "🪙 " + cat.cost}</p>
+        ${
+          owned
+          ? "<button disabled>Unlocked ✓</button>"
+          : `<button onclick="unlockCat(${index})">Unlock</button>`
+        }
+      </div>
+    `;
+  }).join("");
+
+  const displayCats = cats
+    .filter(cat => state.ownedCats.includes(cat.name))
+    .map(cat => cat.emoji);
+
+  $("shopCats").textContent = displayCats.join(" ");
+}
+
+
+/* ----------------------------------
+   15. MISSIONS
+---------------------------------- */
+
+const missions = [
+  {
+    id:"serve5",
+    name:"Friendly Shopkeeper",
+    description:"Serve 5 customers",
+    target:5,
+    reward:30,
+    progress:() => state.totalServed
+  },
+  {
+    id:"discover3",
+    name:"Little Scientist",
+    description:"Discover 3 recipes",
+    target:3,
+    reward:40,
+    progress:() => state.discovered.length
+  },
+  {
+    id:"earn100",
+    name:"Coin Collector",
+    description:"Earn 100 coins in total",
+    target:100,
+    reward:50,
+    progress:() => state.totalCoinsEarned
+  }
+];
+
+function claimMission(id) {
+  const mission = missions.find(item => item.id === id);
+
+  if (!mission || state.claimedMissions.includes(id)) return;
+
+  if (mission.progress() < mission.target) return;
+
+  state.claimedMissions.push(id);
+  state.coins += mission.reward;
+
+  $("message").textContent =
+    "Mission completed! +" + mission.reward + " coins! 🏆";
+
+  playSound(950);
+  particles("🏆");
+
+  saveGame();
+  render();
+}
+
+function renderMissions() {
+  $("missions").innerHTML = missions.map(mission => {
+    const progress = Math.min(mission.progress(), mission.target);
+    const claimed = state.claimedMissions.includes(mission.id);
+    const completed = progress >= mission.target;
+
+    return `
+      <div class="mission">
+        <strong>${mission.name}</strong>
+        <p>${mission.description}</p>
+
+        <div class="progress-track">
+          <div class="progress-fill"
+            style="width:${progress / mission.target * 100}%">
+          </div>
+        </div>
+
+        <small>${progress} / ${mission.target} · Reward: ${mission.reward} coins</small>
+
+        <br><br>
+
+        <button
+          onclick="claimMission('${mission.id}')"
+          ${!completed || claimed ? "disabled" : ""}
+        >
+          ${claimed ? "Claimed ✓" : completed ? "Claim Reward" : "In Progress"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+
+/* ----------------------------------
+   16. ACHIEVEMENTS
+---------------------------------- */
+
+const achievementList = [
+  {
+    id:"first",
+    name:"First Magic",
+    description:"Brew your first potion",
+    test:() => state.totalServed >= 1
+  },
+  {
+    id:"five",
+    name:"Busy Little Shop",
+    description:"Serve 5 customers",
+    test:() => state.totalServed >= 5
+  },
+  {
+    id:"recipes",
+    name:"Recipe Explorer",
+    description:"Discover 5 recipes",
+    test:() => state.discovered.length >= 5
+  },
+  {
+    id:"cats",
+    name:"Cat Lover",
+    description:"Unlock 3 cats",
+    test:() => state.ownedCats.length >= 3
+  },
+  {
+    id:"level5",
+    name:"Potion Master",
+    description:"Reach level 5",
+    test:() => state.level >= 5
+  }
+];
+
+function checkAchievements() {
+  achievementList.forEach(item => {
+    if (
+      item.test() &&
+      !state.achievements.includes(item.id)
+    ) {
+      state.achievements.push(item.id);
+      $("message").textContent =
+        "NEW ACHIEVEMENT: " + item.name + "! 🏆";
+
+      particles("🏆");
+      playSound(1050);
+    }
+  });
+
+  saveGame();
+}
+
+function renderAchievements() {
+  $("achievements").innerHTML = achievementList.map(item => {
+    const unlocked = state.achievements.includes(item.id);
+
+    return `
+      <div class="mission">
+        <strong>${unlocked ? "🏆" : "🔒"} ${item.name}</strong>
+        <p>${item.description}</p>
+        <small>${unlocked ? "Achievement unlocked!" : "Not unlocked yet"}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+
+/* ----------------------------------
+   17. RECIPE BOOK
+---------------------------------- */
+
+function renderRecipeBook() {
+  if (state.discovered.length === 0) {
+    $("recipeBook").innerHTML =
+      "<p>No recipes discovered yet. Start brewing! 🧪</p>";
+    return;
+  }
+
+  $("recipeBook").innerHTML = recipes
+    .filter(recipe => state.discovered.includes(recipe.id))
+    .map(recipe => `
+      <div class="recipe-tag">
+        ${recipe.emoji} ${recipe.name}
+      </div>
+    `).join("");
+}
+
+
+/* ----------------------------------
+   18. PARTICLE ANIMATIONS
+---------------------------------- */
+
+function particles(symbol) {
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.textContent = symbol;
+    p.style.left = Math.random() * 90 + "vw";
+    p.style.top = Math.random() * 80 + "vh";
+
+    document.body.appendChild(p);
+
+    setTimeout(() => p.remove(), 1000);
+  }
+}
+
+
+/* ----------------------------------
+   19. UPDATE GAME SCREEN
+---------------------------------- */
+
+function render() {
+  $("score").textContent = state.score;
+  $("coins").textContent = state.coins;
+  $("level").textContent = state.level;
+
+  renderOrder();
+  renderIngredients();
+  renderSelection();
+  renderCats();
+  renderMissions();
+  renderAchievements();
+  renderRecipeBook();
+  renderDaily();
+
+  saveGame();
+}
+
+
+/* ----------------------------------
+   20. AUTOMATIC SAVE
+---------------------------------- */
+
+window.addEventListener("beforeunload", saveGame);
+
+render();
+
+</script>
+</body>
+</html>
