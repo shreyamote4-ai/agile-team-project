@@ -1,6 +1,6 @@
 
 # 🐤 Flappy Bird Game
-![Uploading image.png…]()
+/home/exam/Downloads
 
 ## 📌 About the Project
 Flappy Bird is a simple and fun browser-based game developed using HTML, CSS, and JavaScript.
