@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Cat Café 🐱</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: #fff0f5;
+  color: #744b60;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  font-weight: 800;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#startScreen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe1ed, #fff6df);
+}
+
+.start-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 20px;
+  border-radius: 30px;
+  background: #fffafd;
+  box-shadow: 0 12px 35px #d98bab44;
+}
+
+.logo {
+  font-size: 75px;
+  animation: bounce 2s infinite;
+}
+
+h1 {
+  color: #e77da5;
+  font-size: 36px;
+  margin: 8px 0;
+}
+
+.subtitle {
+  color: #a47c90;
+}
+
+.main-btn {
+  background: #f28bb2;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-size: 17px;
+  margin-top: 18px;
+  box-shadow: 0 5px #d66d98;
+  transition: .2s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+}
+
+#gameScreen {
+  display: none;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.header {
+  background: white;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 5px 15px #d98bab22;
+}
+
+.stat {
+  font-weight: 900;
+  color: #d86f9b;
+}
+
+.cafe {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 25px;
+  background: #fffaf0;
+  border: 5px solid #f7c5d7;
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cafe h2 {
+  text-align: center;
+  color: #d77b9c;
+}
+
+.cat-area {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px;
+}
+
+.cat {
+  font-size: 65px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.cat:nth-child(2) {
+  animation-delay: .4s;
+}
+
+.cat:nth-child(3) {
+  animation-delay: .8s;
+}
+
+.counter {
+  background: #f7c9d9;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: center;
+  font-size: 35px;
+  margin-top: 10px;
+}
+
+.order-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px #d98bab22;
+}
+
+.order {
+  font-size: 20px;
+  color: #c86c91;
+  font-weight: 900;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.food-btn {
+  background: #ffe1ec;
+  color: #a54e75;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 16px;
+  transition: .2s;
+}
+
+.food-btn:hover {
+  background: #f6bad0;
+  transform: scale(1.08);
+}
+
+.food-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.message {
+  min-height: 28px;
+  font-weight: 800;
+  margin-top: 12px;
+  color: #df7ba0;
+}
+
+.bottom {
+  text-align: center;
+  margin: 20px;
+}
+
+.small-btn {
+  background: #e8c9f3;
+  color: #875c9a;
+  padding: 10px 20px;
+  border-radius: 20px;
+  margin: 5px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.particle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 25px;
+  animation: pop 1s forwards;
+  z-index: 5;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes pop {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+}
+
+@media(max-width: 500px) {
+  h1 { font-size: 29px; }
+  .cat { font-size: 48px; }
+  .header { font-size: 14px; }
+  .cafe { padding: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<section id="startScreen" class="screen">
+  <div class="start-card">
+    <div class="logo">🐱☕</div>
+    <h1>My Little Cat Café</h1>
+    <p class="subtitle">
+      A cozy little café full of cats, coffee and happiness! 💗
+    </p>
+    <p>🐾 Serve tasty treats</p>
+    <p>🍰 Earn coins and unlock cats</p>
+    <p>🌸 Complete café levels</p>
+    <button class="main-btn" onclick="startGame()">
+      Start Playing 💕
+    </button>
+  </div>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="gameScreen" class="screen">
+
+  <div class="header">
+    <div>⭐ Score: <span id="score" class="stat">0</span></div>
+    <div>🪙 Coins: <span id="coins" class="stat">0</span></div>
+    <div>🌷 Level: <span id="level" class="stat">1</span></div>
+    <div>⏱️ Time: <span id="timer" class="stat">60</span>s</div>
+  </div>
+
+  <div class="cafe">
+    <h2>🌸 Welcome to the Cat Café 🌸</h2>
+
+    <div class="cat-area" id="catArea">
+      <div class="cat">🐱</div>
+      <div class="cat">🐈</div>
+      <div class="cat">😺</div>
+    </div>
+
+    <div class="counter">
+      🧁 🍓 ☕ 🍰 🥛
+    </div>
+    <p style="text-align:center">
+      Welcome, lovely customer! 💕
+    </p>
+  </div>
+
+  <div class="order-panel">
+    <h2>💌 Customer Order</h2>
+    <p id="customer">A cute customer is waiting...</p>
+    <div class="order" id="order">☕ Coffee</div>
+
+    <div class="menu">
+      <button class="food-btn" onclick="serve('Coffee')">
+        ☕ Coffee
+      </button>
+      <button class="food-btn" onclick="serve('Cake')">
+        🍰 Cake
+      </button>
+      <button class="food-btn" onclick="serve('Milk')">
+        🥛 Milk
+      </button>
+      <button class="food-btn" onclick="serve('Donut')">
+        🍩 Donut
+      </button>
+      <button class="food-btn" onclick="serve('Boba')">
+        🧋 Boba
+      </button>
+    </div>
+
+    <div class="message" id="message">
+      Serve the correct item to earn coins! ✨
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button class="small-btn" onclick="toggleSound()" id="soundBtn">
+      🔊 Sound ON
+    </button>
+    <button class="small-btn" onclick="restartGame()">
+      🔄 Restart
+    </button>
+    <button class="small-btn" onclick="backHome()">
+      🏠 Home
+    </button>
+  </div>
+
+</section>
+
+<!-- LEVEL COMPLETE SCREEN -->
+<section id="levelScreen" class="screen hidden">
+  <div class="start-card" style="margin: 50px auto; text-align:center">
+    <div class="logo">🎉🐱</div>
+    <h1 id="levelTitle">Level Complete!</h1>
+    <p id="levelMessage">Amazing work!</p>
+    <button class="main-btn" onclick="nextLevel()">
+      Next Level 💗
+    </button>
+  </div>
+</section>
+
+<!-- GAME OVER SCREEN -->
+<section id="endScreen" class="screen hidden">
+  <div class="start-card" style="margin: 50px auto; text-align:center">
+    <div class="logo">😻</div>
+    <h1>Café Closed!</h1>
+    <p id="finalScore"></p>
+    <button class="main-btn" onclick="restartGame()">
+      Play Again 💕
+    </button>
+  </div>
+</section>
+
+<script>
+let score = 0;
+let coins = 0;
+let level = 1;
+let time = 60;
+let soundOn = true;
+let timerInterval;
+let currentOrder = "";
+let gameRunning = false;
+let ordersCompleted = 0;
+
+const foods = ["Coffee", "Cake", "Milk", "Donut", "Boba"];
+const customers = [
+  "🐰 A cute bunny wants:",
+  "🐻 A little bear wants:",
+  "🐼 A panda wants:",
+  "🐱 A kitty wants:",
+  "🦊 A little fox wants:"
+];
+
+const cats = ["🐱", "🐈", "😺", "😻", "🐈‍⬛", "😽"];
+
+function playSound(frequency = 500) {
+  if (!soundOn) return;
+
+  try {
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+
+    gain.gain.setValueAtTime(0.12, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audio.currentTime + 0.2
+    );
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.2);
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    // Sound may be unavailable in some browsers.
+  }
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("soundBtn").textContent =
+    soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+  if (soundOn) playSound();
+}
+
+function startGame() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("endScreen").classList.add("hidden");
+  document.getElementById("levelScreen").classList.add("hidden");
+  document.getElementById("gameScreen").style.display = "block";
+
+  score = 0;
+  coins = 0;
+  level = 1;
+
+  beginLevel();
+}
+
+function beginLevel() {
+  clearInterval(timerInterval);
+
+  time = Math.max(25, 60 - (level - 1) * 5);
+  ordersCompleted = 0;
+  gameRunning = true;
+
+  updateStats();
+  newOrder();
+
+  timerInterval = setInterval(() => {
+    if (!gameRunning) return;
+
+    time--;
+    document.getElementById("timer").textContent = time;
+
+    if (time <= 0) {
+      finishLevel();
+    }
+  }, 1000);
+
+  showCats();
+}
+
+function showCats() {
+  const count = Math.min(3 + level, cats.length);
+  const area = document.getElementById("catArea");
+
+  area.innerHTML = "";
+
+  for (let i = 0; i < count; i++) {
+    const cat = document.createElement("div");
+    cat.className = "cat";
+    cat.textContent = cats[i];
+    area.appendChild(cat);
+  }
+}
+
+function newOrder() {
+  currentOrder = foods[Math.floor(Math.random() * foods.length)];
+
+  const customer = customers[
+    Math.floor(Math.random() * customers.length)
+  ];
+
+  document.getElementById("customer").textContent = customer;
+  document.getElementById("order").textContent =
+    foodEmoji(currentOrder) + " " + currentOrder;
+}
+
+function foodEmoji(food) {
+  const emojis = {
+    Coffee: "☕",
+    Cake: "🍰",
+    Milk: "🥛",
+    Donut: "🍩",
+    Boba: "🧋"
+  };
+
+  return emojis[food];
+}
+
+function serve(food) {
+  if (!gameRunning) return;
+
+  if (food === currentOrder) {
+    const reward = 10 + level * 2;
+
+    score += 10;
+    coins += reward;
+    ordersCompleted++;
+
+    document.getElementById("message").textContent =
+      "Yay! Correct order! +10 points and +" + reward + " coins! 💖";
+
+    playSound(750);
+    createParticles("💖");
+    updateStats();
+
+    if (ordersCompleted >= 5 + level) {
+      finishLevel();
+    } else {
+      newOrder();
+    }
+
+  } else {
+    document.getElementById("message").textContent =
+      "Oops! Wrong order. Try again, sweetie! 🥺";
+
+    playSound(180);
+  }
+}
+
+function updateStats() {
+  document.getElementById("score").textContent = score;
+  document.getElementById("coins").textContent = coins;
+  document.getElementById("level").textContent = level;
+  document.getElementById("timer").textContent = time;
+}
+
+function createParticles(symbol) {
+  for (let i = 0; i < 7; i++) {
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+    particle.textContent = symbol;
+    particle.style.left = Math.random() * 90 + "vw";
+    particle.style.top = Math.random() * 80 + "vh";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1000);
+  }
+}
+
+function finishLevel() {
+  if (!gameRunning) return;
+
+  gameRunning = false;
+  clearInterval(timerInterval);
+
+  if (ordersCompleted >= 5 + level) {
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("levelScreen").classList.remove("hidden");
+
+    document.getElementById("levelTitle").textContent =
+      "Level " + level + " Complete! 🎉";
+
+    document.getElementById("levelMessage").textContent =
+      "You served " + ordersCompleted +
+      " customers and earned " + coins + " coins! 😻";
+
+    playSound(900);
+    createParticles("⭐");
+
+  } else {
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("endScreen").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+      "Your final score: " + score +
+      " | Coins: " + coins +
+      " | Level reached: " + level;
+
+    playSound(250);
+  }
+}
+
+function nextLevel() {
+  level++;
+  document.getElementById("levelScreen").classList.add("hidden");
+  document.getElementById("gameScreen").style.display = "block";
+  beginLevel();
+}
+
+function restartGame() {
+  clearInterval(timerInterval);
+  document.getElementById("endScreen").classList.add("hidden");
+  document.getElementById("levelScreen").classList.add("hidden");
+  document.getElementById("startScreen").style.display = "flex";
+  document.getElementById("gameScreen").style.display = "none";
+}
+
+function backHome() {
+  gameRunning = false;
+  clearInterval(timerInterval);
+  restartGame();
+}
+</script>
+
+</body>
+</html>
